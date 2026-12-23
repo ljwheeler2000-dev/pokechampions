@@ -9,7 +9,7 @@ import { SP_BUDGET, validateSP } from '../champions/sp.js';
 
 /** The seven-step framework, used as a checklist rather than prose. */
 const STEPS = [
-  { n: 1, title: 'Know your format', ask: 'What is strong in Reg M-B right now?' },
+  { n: 1, title: 'Know your format', ask: 'What is strong in the current regulation right now?' },
   { n: 2, title: 'Have an idea', ask: 'What am I using, and what does it counter?' },
   { n: 3, title: 'The core', ask: 'What are my 2–3 core Pokémon, and what beats them?' },
   { n: 4, title: 'Fill out the core', ask: 'What offensive and defensive synergy helps?' },
@@ -206,9 +206,9 @@ export function TeamBuilder({
 
       <div className="grid2">
         <div className="card">
-          <h2>S-tier checklist <span className="tag">Reg M-B wk 8</span></h2>
+          <h2>S-tier checklist <span className="tag">win rates from Reg M-B wk 8</span></h2>
           <div className="muted" style={{ marginBottom: 8 }}>
-            The eight Pokémon most likely to be across the table. Check each in the turn simulator.
+            The eight Pokémon most likely to be across the table in Reg M-B. Not yet re-ranked for the current regulation. Check each in the turn simulator.
           </div>
           <table>
             <thead>

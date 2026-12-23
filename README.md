@@ -1,6 +1,6 @@
 # pokechampions
 
-Team-building tools for **Pokemon Champions** doubles (Regulation M-B).
+Team-building tools for **Pokemon Champions** doubles (Regulation M-D).
 
 Champions replaces mainline EVs/IVs with **SP** - 66 points per Pokemon, 32 max in
 any one stat, no IVs - so a generic calculator silently computes the wrong stats.
@@ -28,7 +28,7 @@ returning a spread that quietly fails. Also solves the cheapest offence for a gu
 judged on the minimum roll.
 
 **Team builder** - six slots with live SP legality, a defensive coverage matrix, shared
-weaknesses, types nothing resists, the Reg M-B S-tier as a matchup checklist, and the
+weaknesses, types nothing resists, a Reg M-B S-tier as a matchup checklist (not yet re-ranked for M-D), and the
 seven-step framework as a checklist. Teams persist locally.
 
 **Speed tiers** - the whole roster at 0 SP, max neutral, max positive nature and with a
@@ -67,10 +67,10 @@ stat lines) must agree with `@smogon/calc` on every one of the 16 damage rolls.
 
 ## Roster legality
 
-Only Regular Roster M-B Pokemon can be picked - the species search offers nothing else, so
+Only Regular Roster M-D Pokemon can be picked - the species search offers nothing else, so
 an illegal pick is impossible rather than merely flagged. That matters because the Smogon
-dex carries 22 Megas that are not legal here. Rotom appliance forms, cap Pikachu exclusions,
-Battle Bond Greninja and transfer-only Floette-Eternal are all handled.
+dex also carries Megas that are not legal here. Rotom appliance forms, cap Pikachu exclusions,
+Battle Bond Greninja (legal from M-D) and transfer-only Floette-Eternal are all handled.
 
 ## What's under the UI
 
@@ -81,7 +81,7 @@ nature table, Champions stat formulas, minimum-investment helpers.
 and effective Speed including Choice Scarf, weather abilities, Tailwind, paralysis
 and stat stages.
 
-**`src/champions/roster.ts`** - the Reg M-B roster and legality rules.
+**`src/champions/roster.ts`** - the Reg M-D roster and legality rules.
 
 **`src/champions/coverage.ts`** - type chart and team-level defensive coverage.
 
@@ -157,7 +157,7 @@ independent half of the cross-check, not as dead code.
 
 - Opposing SP spreads are assumptions, not scouted data. Directions are sound;
   exact percentages are provisional.
-- The roster snapshot expires 2026-09-02. Re-check Bulbapedia after that.
+- The roster snapshot (M-D) expires 2027-03-03. Re-check Serebii or Bulbapedia after that.
 - "Best outcome for them" currently means the maximum damage roll. It does not yet
   assume they crit or that secondary effects land.
 

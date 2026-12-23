@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pokemon } from '@smogon/calc';
 import { GEN, baseStatsOf, effectiveSpeed, statsOf, type ChampionsSet } from '../champions/adapter.js';
-import { checkAbilityLegality, searchRoster } from '../champions/roster.js';
+import { checkAbilityLegality, REGULATION, searchRoster } from '../champions/roster.js';
 import {
   NATURE_NAMES, SP_BUDGET, SP_MAX_PER_STAT, STATS, STAT_LABEL, validateSP, type StatKey,
 } from '../champions/sp.js';
@@ -16,7 +16,7 @@ export function SpeciesSearch({ value, onPick }: { value: string; onPick: (s: st
     <div className="searchbox">
       <input
         value={open ? q : value}
-        placeholder="Search the M-B roster…"
+        placeholder={`Search the ${REGULATION} roster…`}
         onFocus={() => { setQ(''); setOpen(true); }}
         onBlur={() => setTimeout(() => setOpen(false), 140)}
         onChange={(e) => setQ(e.target.value)}
