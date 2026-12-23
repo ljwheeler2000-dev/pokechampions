@@ -17,16 +17,16 @@ describe('roster legality', () => {
 
   it('carries the documented roster size', () => {
     expect(ROSTER_SPECIES.length).toBeGreaterThanOrEqual(200);
-    expect(ROSTER_MEGAS.length).toBe(76);
+    expect(ROSTER_MEGAS.length).toBe(88);
   });
 
   it('accepts roster members and rejects dex Pokemon that are not legal here', () => {
     expect(isLegal('Sceptile-Mega')).toBe(true);
     expect(isLegal('Rotom-Wash')).toBe(true);
-    // present in the Smogon dex, not in the M-B roster
+    // present in the Smogon dex, not in the current roster
     expect(isLegal('Mewtwo-Mega-X')).toBe(false);
     expect(isLegal('Rayquaza-Mega')).toBe(false);
-    expect(checkLegality('Rayquaza-Mega').reason).toContain('not in the current M-B roster');
+    expect(checkLegality('Rayquaza-Mega').reason).toContain('not in the current M-D roster');
   });
 
   it('rejects the explicitly banned cap Pikachu forms', () => {
@@ -241,11 +241,20 @@ describe('form and ability legality', () => {
     expect(typesOf('Rotom')).toEqual(['Electric', 'Ghost']);
   });
 
-  it('bans Battle Bond Greninja while allowing Greninja itself', () => {
+  it('allows Battle Bond Greninja, legal since M-D', () => {
     expect(isLegal('Greninja')).toBe(true);
     expect(checkAbilityLegality('Greninja', 'Protean').legal).toBe(true);
-    expect(checkAbilityLegality('Greninja', 'Battle Bond').legal).toBe(false);
-    expect(checkAbilityLegality('Greninja', 'Battle Bond').reason).toContain('may not run');
+    expect(checkAbilityLegality('Greninja-Bond', 'Battle Bond').legal).toBe(true);
+  });
+
+  it('carries the M-C and M-D additions', () => {
+    for (const s of ['Salamence-Mega', 'Rillaboom', 'Indeedee-F', 'Heatran-Mega', 'Regieleki', 'Tatsugiri-Curly-Mega']) {
+      expect(isLegal(s)).toBe(true);
+    }
+  });
+
+  it('lists no roster entry twice', () => {
+    expect(new Set(ROSTER_ALL).size).toBe(ROSTER_ALL.length);
   });
 });
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { REGULATION, ROSTER_VALID_UNTIL } from '../champions/roster.js';
 import { useTeam } from './store.js';
 import { TurnSim } from './TurnSim.js';
 import { Tuner } from './Tuner.js';
@@ -31,7 +32,7 @@ export function App() {
         <div>
           <h1>PokéChampions</h1>
           <div className="sub">
-            Regulation M-B doubles · 66 SP / 32 per stat · worst-case rolls by default
+            Regulation {REGULATION} doubles · 66 SP / 32 per stat · worst-case rolls by default
           </div>
         </div>
         <div className="spacer" />
@@ -53,8 +54,8 @@ export function App() {
 
       <div className="muted" style={{ marginTop: 24, lineHeight: 1.6 }}>
         Damage comes from @smogon/calc with a Champions SP adapter, so ability, item and field
-        interactions match the real calculator. The roster snapshot is Regular Roster M-B, valid
-        to 2026-09-02 — re-check Bulbapedia after that. Opposing SP spreads are assumptions, not
+        interactions match the real calculator. The roster snapshot is Regular Roster {REGULATION}, valid
+        to {ROSTER_VALID_UNTIL}. Re-check it after that. Opposing SP spreads are assumptions, not
         scouted data: treat exact percentages as provisional and the direction as sound.
       </div>
     </div>
